@@ -11,13 +11,15 @@
  * }
  */
 
+use Thunay\Portfolio\Content;
+
 defined( 'ABSPATH' ) || exit;
 
 $tmds_visual    = isset( $args['visual'] ) ? $args['visual'] : 'dashboard';
 $tmds_image     = isset( $args['image'] ) ? $args['image'] : null;
 $tmds_title     = isset( $args['title'] ) ? $args['title'] : '';
-$tmds_image_url = tmds_image_url( $tmds_image, 'large' );
-$tmds_image_alt = tmds_image_alt( $tmds_image, $tmds_title );
+$tmds_image_url = Content::image_url( $tmds_image, 'large' );
+$tmds_image_alt = Content::image_alt( $tmds_image, $tmds_title );
 ?>
 <?php if ( '' !== $tmds_image_url ) : ?>
 	<div class="project-window">

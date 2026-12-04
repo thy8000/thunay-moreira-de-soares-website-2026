@@ -29,12 +29,15 @@ O layout é um port fiel do protótipo navegável em React/Figma Make: hero com 
 │           ├── header.php / footer.php
 │           ├── index.php                     # fallback para páginas internas
 │           ├── inc/
-│           │   ├── setup.php                 # supports, aviso do ACF
-│           │   ├── enqueue.php               # fontes, CSS, JS, favicon
-│           │   ├── helpers.php               # leitura dos campos + fallbacks
-│           │   ├── defaults.php              # conteúdo padrão
-│           │   ├── icons.php                 # SVGs inline
-│           │   └── acf-fields.php            # grupo de campos (versionado em código)
+│           │   ├── autoload.php              # mapa classe → arquivo
+│           │   ├── interface-module.php      # contrato register()
+│           │   ├── class-theme.php           # bootstrap, paths e versão
+│           │   ├── class-setup.php           # supports, aviso do ACF
+│           │   ├── class-assets.php          # fontes, CSS, JS, favicon
+│           │   ├── class-content.php         # leitura dos campos + fallbacks
+│           │   ├── class-defaults.php        # conteúdo padrão
+│           │   ├── class-icons.php           # SVGs inline
+│           │   └── class-acf-fields.php      # grupo de campos (versionado em código)
 │           ├── template-parts/
 │           │   ├── project-visual.php        # mockups dos projetos
 │           │   └── sections/
@@ -53,6 +56,23 @@ O layout é um port fiel do protótipo navegável em React/Figma Make: hero com 
 └── README.md
 ```
 
+## Arquitetura
+
+O tema é organizado em classes com namespace `Thunay\Portfolio` e um autoloader próprio em `inc/autoload.php` (sem Composer):
+
+| Classe | Papel |
+| --- | --- |
+| `Theme` | Boot da aplicação; expõe `dir()`, `uri()` e `version()`. |
+| `Module` | Contrato com `register()` para os módulos que registram hooks. |
+| `Setup` | `after_setup_theme` e aviso do ACF no admin. |
+| `Assets` | `wp_enqueue_scripts`, `wp_resource_hints` e favicon. |
+| `AcfFields` | Registro do grupo de campos no `acf/init`, com um método por aba. |
+| `Content` | Leitura dos campos com fallback e normalização dos dados. |
+| `Defaults` | Conteúdo padrão usado quando o ACF está vazio ou inativo. |
+| `Icons` | SVGs inline. |
+
+`functions.php` carrega apenas o autoloader e chama `Theme::boot()`; cada módulo registra seus próprios hooks no método `register()`.
+
 ## Instalação
 
 1. Copie a pasta `wp-content` deste repositório para a raiz de uma instalação WordPress (ou clone o repositório dentro dela).
@@ -62,7 +82,7 @@ O layout é um port fiel do protótipo navegável em React/Figma Make: hero com 
 5. Em *Configurações > Leitura*, defina "Página inicial" como **Uma página estática** e selecione **Início**.
 6. Abra a página **Início** para editar todo o conteúdo no grupo **Conteúdo — Página Inicial**.
 
-> O tema não depende do momento da ativação para exibir conteúdo: enquanto os campos estiverem vazios (ou se o ACF estiver inativo), ele usa o texto padrão do protótipo definido em `inc/defaults.php`.
+> O tema não depende do momento da ativação para exibir conteúdo: enquanto os campos estiverem vazios (ou se o ACF estiver inativo), ele usa o texto padrão do protótipo definido em `inc/class-defaults.php`.
 
 ## Onde editar cada coisa
 
@@ -119,7 +139,7 @@ A fonte do Tailwind fica em `assets/css/input.css`. Os `@source` apontam para os
 
 ## Alterar a estrutura dos campos
 
-Os campos são registrados em PHP, em `inc/acf-fields.php`, e ficam versionados no Git — não é preciso exportar/importar JSON no admin. Para adicionar um campo, use o helper `tmds_acf_field()` e leia o valor no template com `tmds_text()`/`tmds_field()`, sempre passando um valor padrão.
+Os campos são registrados em PHP, em `inc/class-acf-fields.php` (classe `AcfFields`), e ficam versionados no Git — não é preciso exportar/importar JSON no admin. Cada aba tem seu próprio método (`general_fields()`, `hero_fields()` etc.); para adicionar um campo, use os helpers privados `AcfFields::field()` / `AcfFields::tab()` e leia o valor no template com `Content::text()` ou `Content::field()`, sempre passando um valor padrão.
 
 ## Notas técnicas
 

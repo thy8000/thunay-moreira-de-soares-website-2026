@@ -5,11 +5,14 @@
  * @package Thunay_Portfolio
  */
 
+use Thunay\Portfolio\Content;
+use Thunay\Portfolio\Icons;
+
 defined( 'ABSPATH' ) || exit;
 
-$tmds_projects     = tmds_projects();
+$tmds_projects     = Content::projects();
 $tmds_total        = count( $tmds_projects );
-$tmds_detail_label = tmds_text( 'projects_detail_label', 'Ver detalhes' );
+$tmds_detail_label = Content::text( 'projects_detail_label', 'Ver detalhes' );
 
 if ( $tmds_total < 1 ) {
 	return;
@@ -19,14 +22,14 @@ if ( $tmds_total < 1 ) {
 	<div class="mx-auto max-w-[1240px] px-5 md:px-8">
 		<div class="mb-16 flex flex-col justify-between gap-8 md:mb-24 md:flex-row md:items-end">
 			<div>
-				<p class="section-label mb-5"><?php echo esc_html( tmds_text( 'projects_label', '02 / Projetos selecionados' ) ); ?></p>
+				<p class="section-label mb-5"><?php echo esc_html( Content::text( 'projects_label', '02 / Projetos selecionados' ) ); ?></p>
 				<h2 class="text-5xl font-medium tracking-[-.05em] md:text-7xl">
-					<?php echo esc_html( tmds_text( 'projects_heading', 'Trabalhos em' ) ); ?><br>
-					<span class="text-[#68756d]"><?php echo esc_html( tmds_text( 'projects_heading_accent', 'destaque.' ) ); ?></span>
+					<?php echo esc_html( Content::text( 'projects_heading', 'Trabalhos em' ) ); ?><br>
+					<span class="text-[#68756d]"><?php echo esc_html( Content::text( 'projects_heading_accent', 'destaque.' ) ); ?></span>
 				</h2>
 			</div>
 			<p class="max-w-xs text-sm leading-6 text-[#89968e]">
-				<?php echo tmds_paragraph( 'projects_description', 'Uma seleção de produtos onde estratégia, design e tecnologia trabalham juntos.' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<?php echo Content::paragraph( 'projects_description', 'Uma seleção de produtos onde estratégia, design e tecnologia trabalham juntos.' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</p>
 		</div>
 
@@ -86,7 +89,7 @@ if ( $tmds_total < 1 ) {
 							<?php if ( '' !== $tmds_project['link_url'] ) : ?>
 								<a href="<?php echo esc_url( $tmds_project['link_url'] ); ?>" class="group mt-9 inline-flex items-center gap-3 border-b border-[#4d6a5a] pb-2 font-mono text-[10px] uppercase tracking-[.15em] transition hover:border-[#5ff0a4] hover:text-[#5ff0a4]">
 									<?php echo esc_html( '' !== $tmds_project['link_label'] ? $tmds_project['link_label'] : $tmds_detail_label ); ?>
-									<?php echo tmds_icon( 'arrow-up-right', 'h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+									<?php echo Icons::get( 'arrow-up-right', 'h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 								</a>
 							<?php endif; ?>
 						</div>
@@ -111,18 +114,18 @@ if ( $tmds_total < 1 ) {
 
 				<div class="flex items-center justify-between gap-6 sm:justify-end">
 					<span class="font-mono text-[10px] tracking-[.15em] text-[#718078]">
-						<strong class="font-normal text-[#dce8e1]" data-counter-current><?php echo esc_html( tmds_pad( 1 ) ); ?></strong>
+						<strong class="font-normal text-[#dce8e1]" data-counter-current><?php echo esc_html( Content::pad( 1 ) ); ?></strong>
 						<span class="mx-2 text-white/20">/</span>
-						<span data-counter-total><?php echo esc_html( tmds_pad( $tmds_total ) ); ?></span>
+						<span data-counter-total><?php echo esc_html( Content::pad( $tmds_total ) ); ?></span>
 					</span>
 
 					<?php if ( $tmds_total > 1 ) : ?>
 						<div class="flex gap-2">
 							<button type="button" class="carousel-button" data-prev aria-label="<?php esc_attr_e( 'Projeto anterior', 'thunay-portfolio' ); ?>">
-								<?php echo tmds_icon( 'arrow-left' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+								<?php echo Icons::get( 'arrow-left' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 							</button>
 							<button type="button" class="carousel-button" data-next aria-label="<?php esc_attr_e( 'Próximo projeto', 'thunay-portfolio' ); ?>">
-								<?php echo tmds_icon( 'arrow-right' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+								<?php echo Icons::get( 'arrow-right' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 							</button>
 						</div>
 					<?php endif; ?>

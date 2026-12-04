@@ -5,17 +5,12 @@
  * @package Thunay_Portfolio
  */
 
+namespace Thunay\Portfolio;
+
 defined( 'ABSPATH' ) || exit;
 
-/**
- * Retorna o SVG de um ícone.
- *
- * @param string $name  Nome do ícone.
- * @param string $class Classes utilitárias.
- * @return string HTML seguro.
- */
-function tmds_icon( $name, $class = 'h-5 w-5' ) {
-	$icons = array(
+final class Icons {
+	private const PATHS = array(
 		'arrow-up-right' => '<path d="M5 19 19 5M8 5h11v11" stroke="currentColor" stroke-width="1.8"/>',
 		'arrow-right'    => '<path d="M5 12h14M14 7l5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
 		'arrow-left'     => '<g transform="rotate(180 12 12)"><path d="M5 12h14M14 7l5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>',
@@ -31,35 +26,44 @@ function tmds_icon( $name, $class = 'h-5 w-5' ) {
 		'site'           => '<circle cx="12" cy="12" r="9.2" stroke="currentColor" stroke-width="1.4"/><path d="M2.9 12h18.2M12 2.8c2.6 2.6 3.9 5.7 3.9 9.2s-1.3 6.6-3.9 9.2c-2.6-2.6-3.9-5.7-3.9-9.2S9.4 5.4 12 2.8Z" stroke="currentColor" stroke-width="1.3"/>',
 	);
 
-	if ( ! isset( $icons[ $name ] ) ) {
-		return '';
+	/**
+	 * Retorna o SVG de um ícone.
+	 *
+	 * @param string $name  Nome do ícone.
+	 * @param string $class Classes utilitárias.
+	 * @return string HTML seguro.
+	 */
+	public static function get( string $name, string $class = 'h-5 w-5' ): string {
+		if ( ! isset( self::PATHS[ $name ] ) ) {
+			return '';
+		}
+
+		return sprintf(
+			'<svg class="%s" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">%s</svg>',
+			esc_attr( $class ),
+			self::PATHS[ $name ]
+		);
 	}
 
-	return sprintf(
-		'<svg class="%s" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">%s</svg>',
-		esc_attr( $class ),
-		$icons[ $name ]
-	);
-}
+	/**
+	 * Marca do logo (ícone dentro do círculo).
+	 *
+	 * @return string HTML seguro.
+	 */
+	public static function logo_mark(): string {
+		return '<span class="flex h-9 w-9 items-center justify-center rounded-full border border-[#224838] bg-[#0d1713] text-[#6cffb2]">'
+			. self::get( 'code', 'h-4 w-4' )
+			. '</span>';
+	}
 
-/**
- * Marca do logo (ícone dentro do círculo).
- *
- * @return string HTML seguro.
- */
-function tmds_logo_mark() {
-	return '<span class="flex h-9 w-9 items-center justify-center rounded-full border border-[#224838] bg-[#0d1713] text-[#6cffb2]">'
-		. tmds_icon( 'code', 'h-4 w-4' )
-		. '</span>';
-}
-
-/**
- * Ícone de uma rede social.
- *
- * @param string $network Identificador.
- * @param string $class   Classes utilitárias.
- * @return string HTML seguro.
- */
-function tmds_social_icon( $network, $class = 'h-5 w-5' ) {
-	return tmds_icon( $network, $class );
+	/**
+	 * Ícone de uma rede social.
+	 *
+	 * @param string $network Identificador.
+	 * @param string $class   Classes utilitárias.
+	 * @return string HTML seguro.
+	 */
+	public static function social( string $network, string $class = 'h-5 w-5' ): string {
+		return self::get( $network, $class );
+	}
 }
