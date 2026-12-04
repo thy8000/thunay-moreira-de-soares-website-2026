@@ -37,8 +37,8 @@ if ( $tmds_total < 1 ) {
 			class="outline-none"
 			data-carousel
 			role="region"
-			aria-roledescription="<?php esc_attr_e( 'carrossel', 'thunay-portfolio' ); ?>"
-			aria-label="<?php esc_attr_e( 'Projetos selecionados', 'thunay-portfolio' ); ?>"
+			aria-roledescription="<?php esc_attr_e( 'carrossel', 'thunay-moreira-de-soares-2026' ); ?>"
+			aria-label="<?php esc_attr_e( 'Projetos selecionados', 'thunay-moreira-de-soares-2026' ); ?>"
 			tabindex="0"
 		>
 			<div class="overflow-hidden">
@@ -47,7 +47,7 @@ if ( $tmds_total < 1 ) {
 						class="project-slide grid items-center gap-10 md:grid-cols-2 md:gap-20"
 						data-slide
 						<?php echo 0 === $tmds_index ? '' : 'hidden'; ?>
-						aria-label="<?php echo esc_attr( sprintf( __( 'Projeto %1$d de %2$d: %3$s', 'thunay-portfolio' ), $tmds_index + 1, $tmds_total, $tmds_project['title'] ) ); ?>"
+						aria-label="<?php echo esc_attr( sprintf( __( 'Projeto %1$d de %2$d: %3$s', 'thunay-moreira-de-soares-2026' ), $tmds_index + 1, $tmds_total, $tmds_project['title'] ) ); ?>"
 					>
 						<div>
 							<?php
@@ -99,13 +99,13 @@ if ( $tmds_total < 1 ) {
 
 			<div class="mt-14 flex flex-col gap-7 border-t border-white/10 pt-7 sm:flex-row sm:items-center sm:justify-between">
 				<?php if ( $tmds_total > 1 ) : ?>
-					<div class="flex items-center gap-3" aria-label="<?php esc_attr_e( 'Selecionar projeto', 'thunay-portfolio' ); ?>">
+					<div class="flex items-center gap-3" aria-label="<?php esc_attr_e( 'Selecionar projeto', 'thunay-moreira-de-soares-2026' ); ?>">
 						<?php foreach ( $tmds_projects as $tmds_index => $tmds_project ) : ?>
 							<button
 								type="button"
 								class="carousel-dot<?php echo 0 === $tmds_index ? ' is-active' : ''; ?>"
 								data-goto="<?php echo esc_attr( $tmds_index ); ?>"
-								aria-label="<?php echo esc_attr( sprintf( __( 'Mostrar projeto %s', 'thunay-portfolio' ), $tmds_project['title'] ) ); ?>"
+								aria-label="<?php echo esc_attr( sprintf( __( 'Mostrar projeto %s', 'thunay-moreira-de-soares-2026' ), $tmds_project['title'] ) ); ?>"
 								<?php echo 0 === $tmds_index ? 'aria-current="true"' : ''; ?>
 							></button>
 						<?php endforeach; ?>
@@ -121,10 +121,10 @@ if ( $tmds_total < 1 ) {
 
 					<?php if ( $tmds_total > 1 ) : ?>
 						<div class="flex gap-2">
-							<button type="button" class="carousel-button" data-prev aria-label="<?php esc_attr_e( 'Projeto anterior', 'thunay-portfolio' ); ?>">
+							<button type="button" class="carousel-button" data-prev aria-label="<?php esc_attr_e( 'Projeto anterior', 'thunay-moreira-de-soares-2026' ); ?>">
 								<?php echo Icons::get( 'arrow-left' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 							</button>
-							<button type="button" class="carousel-button" data-next aria-label="<?php esc_attr_e( 'Próximo projeto', 'thunay-portfolio' ); ?>">
+							<button type="button" class="carousel-button" data-next aria-label="<?php esc_attr_e( 'Próximo projeto', 'thunay-moreira-de-soares-2026' ); ?>">
 								<?php echo Icons::get( 'arrow-right' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 							</button>
 						</div>

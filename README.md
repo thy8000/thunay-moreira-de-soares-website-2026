@@ -22,7 +22,7 @@ O layout é um port fiel do protótipo navegável em React/Figma Make: hero com 
 │   ├── plugins/
 │   │   └── advanced-custom-fields-pro/       # ACF PRO (GPL), com traduções pt_BR
 │   └── themes/
-│       └── thunay-portfolio/
+│       └── thunay-moreira-de-soares-2026/
 │           ├── style.css                     # cabeçalho do tema
 │           ├── functions.php                 # bootstrap
 │           ├── front-page.php                # página inicial
@@ -129,7 +129,7 @@ O repeater aceita as redes `GitHub`, `LinkedIn`, `Instagram`, `X (Twitter)`, `Yo
 O CSS compilado (`assets/dist/theme.css`) está commitado, então **o tema funciona sem Node**. Depois de alterar classes nos templates PHP ou no JS, recompile:
 
 ```bash
-cd wp-content/themes/thunay-portfolio
+cd wp-content/themes/thunay-moreira-de-soares-2026
 npm install
 npm run dev    # watch
 npm run build  # build minificado

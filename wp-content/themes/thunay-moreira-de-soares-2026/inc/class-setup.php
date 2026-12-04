@@ -22,7 +22,7 @@ final class Setup implements Module {
 	 * Registra os recursos suportados pelo tema.
 	 */
 	public function theme_supports(): void {
-		load_theme_textdomain( 'thunay-portfolio', Theme::dir( 'languages' ) );
+		load_theme_textdomain( 'thunay-moreira-de-soares-2026', Theme::dir( 'languages' ) );
 
 		add_theme_support( 'title-tag' );
 		add_theme_support( 'post-thumbnails' );
@@ -54,7 +54,7 @@ final class Setup implements Module {
 			'<div class="notice notice-warning"><p>%s</p></div>',
 			esc_html__(
 				'O tema Thunay Portfolio usa o Advanced Custom Fields PRO para editar os textos. Ative o plugin em wp-content/plugins/advanced-custom-fields-pro para liberar os campos.',
-				'thunay-portfolio'
+				'thunay-moreira-de-soares-2026'
 			)
 		);
 	}

@@ -43,12 +43,12 @@ $tmds_nav   = array(
 <div class="min-h-screen overflow-hidden bg-[#060907] text-[#edf7f1] selection:bg-[#60f5a9] selection:text-[#07100b]">
 	<header class="site-header fixed inset-x-0 top-0 z-50 border-b border-white/[0.07] bg-[#060907]/85 backdrop-blur-xl">
 		<div class="mx-auto flex h-[76px] max-w-[1240px] items-center justify-between px-5 md:px-8">
-			<a href="#inicio" class="flex items-center gap-3 font-mono text-sm font-semibold tracking-tight" aria-label="<?php esc_attr_e( 'Ir para o início', 'thunay-portfolio' ); ?>">
+			<a href="#inicio" class="flex items-center gap-3 font-mono text-sm font-semibold tracking-tight" aria-label="<?php esc_attr_e( 'Ir para o início', 'thunay-moreira-de-soares-2026' ); ?>">
 				<?php echo Icons::logo_mark(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				<span class="whitespace-nowrap"><?php echo esc_html( $tmds_brand ); ?><span class="text-[#61f4a8]">.</span></span>
 			</a>
 
-			<nav class="hidden items-center gap-9 font-mono text-[11px] uppercase tracking-[.15em] text-[#a0ada6] md:flex" aria-label="<?php esc_attr_e( 'Navegação principal', 'thunay-portfolio' ); ?>">
+			<nav class="hidden items-center gap-9 font-mono text-[11px] uppercase tracking-[.15em] text-[#a0ada6] md:flex" aria-label="<?php esc_attr_e( 'Navegação principal', 'thunay-moreira-de-soares-2026' ); ?>">
 				<?php foreach ( $tmds_nav as $tmds_item ) : ?>
 					<a class="nav-link" href="#<?php echo esc_attr( $tmds_item['id'] ); ?>"><?php echo esc_html( $tmds_item['label'] ); ?></a>
 				<?php endforeach; ?>
@@ -65,7 +65,7 @@ $tmds_nav   = array(
 				data-menu-toggle
 				aria-controls="mobile-menu"
 				aria-expanded="false"
-				aria-label="<?php esc_attr_e( 'Abrir menu', 'thunay-portfolio' ); ?>"
+				aria-label="<?php esc_attr_e( 'Abrir menu', 'thunay-moreira-de-soares-2026' ); ?>"
 			>
 				<span class="space-y-1.5">
 					<i class="block h-px w-4 bg-white"></i>
@@ -74,7 +74,7 @@ $tmds_nav   = array(
 			</button>
 		</div>
 
-		<nav id="mobile-menu" class="border-t border-white/10 bg-[#060907] px-5 py-6 font-mono text-sm uppercase tracking-widest md:hidden" data-mobile-menu hidden aria-label="<?php esc_attr_e( 'Navegação mobile', 'thunay-portfolio' ); ?>">
+		<nav id="mobile-menu" class="border-t border-white/10 bg-[#060907] px-5 py-6 font-mono text-sm uppercase tracking-widest md:hidden" data-mobile-menu hidden aria-label="<?php esc_attr_e( 'Navegação mobile', 'thunay-moreira-de-soares-2026' ); ?>">
 			<?php foreach ( $tmds_nav as $tmds_item ) : ?>
 				<a class="block border-b border-white/8 py-4" href="#<?php echo esc_attr( $tmds_item['id'] ); ?>">
 					<?php echo esc_html( $tmds_item['label'] ); ?>

@@ -36,10 +36,10 @@ get_header();
 				</div>
 			<?php else : ?>
 				<h1 class="mb-6 text-4xl font-medium tracking-[-.045em] text-[#dfe9e3] md:text-6xl">
-					<?php esc_html_e( 'Nada encontrado', 'thunay-portfolio' ); ?>
+					<?php esc_html_e( 'Nada encontrado', 'thunay-moreira-de-soares-2026' ); ?>
 				</h1>
 				<p class="max-w-md text-base leading-7 text-[#98a59e]">
-					<?php esc_html_e( 'O conteúdo que você procura não existe ou foi movido.', 'thunay-portfolio' ); ?>
+					<?php esc_html_e( 'O conteúdo que você procura não existe ou foi movido.', 'thunay-moreira-de-soares-2026' ); ?>
 				</p>
 			<?php endif; ?>
 		</div>
