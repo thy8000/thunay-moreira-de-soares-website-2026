@@ -137,6 +137,18 @@ npm run build  # build minificado
 
 A fonte do Tailwind fica em `assets/css/input.css`. Os `@source` apontam para os arquivos PHP e JS do tema.
 
+## Deploy
+
+O workflow `.github/workflows/main.yml` publica o site a cada push na `main`:
+
+1. instala as dependências e rebuilda o Tailwind na pasta do tema;
+2. sincroniza o tema com `wp-content/themes/thunay-moreira-de-soares-2026/`;
+3. sincroniza o ACF PRO já presente no repositório com `wp-content/plugins/advanced-custom-fields-pro/`.
+
+Os secrets usados (em *Settings > Secrets and variables > Actions*) são `FTP_SERVER`, `FTP_USERNAME` e `FTP_PASSWORD`.
+
+O deploy não ativa o tema: na primeira publicação, ative **Thunay Portfolio** em *Aparência > Temas*.
+
 ## Alterar a estrutura dos campos
 
 Os campos são registrados em PHP, em `inc/class-acf-fields.php` (classe `AcfFields`), e ficam versionados no Git — não é preciso exportar/importar JSON no admin. Cada aba tem seu próprio método (`general_fields()`, `hero_fields()` etc.); para adicionar um campo, use os helpers privados `AcfFields::field()` / `AcfFields::tab()` e leia o valor no template com `Content::text()` ou `Content::field()`, sempre passando um valor padrão.
