@@ -1,0 +1,65 @@
+<?php
+/**
+ * Ícones SVG inline.
+ *
+ * @package Thunay_Portfolio
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Retorna o SVG de um ícone.
+ *
+ * @param string $name  Nome do ícone.
+ * @param string $class Classes utilitárias.
+ * @return string HTML seguro.
+ */
+function tmds_icon( $name, $class = 'h-5 w-5' ) {
+	$icons = array(
+		'arrow-up-right' => '<path d="M5 19 19 5M8 5h11v11" stroke="currentColor" stroke-width="1.8"/>',
+		'arrow-right'    => '<path d="M5 12h14M14 7l5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+		'arrow-left'     => '<g transform="rotate(180 12 12)"><path d="M5 12h14M14 7l5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>',
+		'code'           => '<path d="m8.5 7-5 5 5 5M15.5 7l5 5-5 5M14 4l-4 16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+		'github'         => '<path d="M12 2.8a9.4 9.4 0 0 0-3 18.3c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.7.1-.7.1-.7 1 0 1.6 1 1.6 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.7-1.4-2.3-.2-4.6-1.1-4.6-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.5 9.5 0 0 1 5.1 0c2-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.8-2.3 4.7-4.6 4.9.4.3.7 1 .7 1.9v2.8c0 .3.2.6.7.5A9.4 9.4 0 0 0 12 2.8Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>',
+		'linkedin'       => '<path d="M6.2 9.1v8.7M6.2 6.3v.1M10.3 17.8v-5c0-2 1.2-3.7 3.3-3.7s3.7 1.3 3.7 4v4.7M10.3 9.4v8.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="3" stroke="currentColor" stroke-width="1.4"/>',
+		'instagram'      => '<rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1.05" fill="currentColor"/>',
+		'x'              => '<path d="M4.8 4.8 19.2 19.2M19.2 4.8 4.8 19.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+		'youtube'        => '<rect x="2.8" y="5.2" width="18.4" height="13.6" rx="4.2" stroke="currentColor" stroke-width="1.4"/><path d="m10.5 9.2 4.6 2.8-4.6 2.8Z" fill="currentColor"/>',
+		'dribbble'       => '<circle cx="12" cy="12" r="9.2" stroke="currentColor" stroke-width="1.4"/><path d="M4.8 7.9c4.9-.5 9.4 1.4 12.6 5.8M19.2 6.6c-3.6 4.8-9.1 7.1-15.4 6.7M8.4 3.5c3.4 4 5.8 8.9 6.9 14.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>',
+		'whatsapp'       => '<path d="M12 3.2a8.8 8.8 0 0 0-7.4 13.5l-1.4 4.1 4.2-1.4A8.8 8.8 0 1 0 12 3.2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M9.3 8.6c.2-.5.4-.5.7-.5h.5c.2 0 .4 0 .6.5l.6 1.4c.1.3.1.5 0 .7l-.5.7c-.2.2-.2.4 0 .6.4.7 1.1 1.4 1.8 1.8.2.1.4.1.6-.1l.6-.6c.2-.2.4-.2.7-.1l1.4.6c.4.2.5.4.5.6v.5c0 .6-.5 1.3-1.1 1.4-.6.2-1.4.3-3.5-.8-1.9-1-3.3-3-3.6-3.7-.2-.6-.4-1.4-.3-2Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>',
+		'email'          => '<rect x="3" y="5.2" width="18" height="13.6" rx="2.6" stroke="currentColor" stroke-width="1.5"/><path d="m3.9 6.6 8.1 6 8.1-6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>',
+		'site'           => '<circle cx="12" cy="12" r="9.2" stroke="currentColor" stroke-width="1.4"/><path d="M2.9 12h18.2M12 2.8c2.6 2.6 3.9 5.7 3.9 9.2s-1.3 6.6-3.9 9.2c-2.6-2.6-3.9-5.7-3.9-9.2S9.4 5.4 12 2.8Z" stroke="currentColor" stroke-width="1.3"/>',
+	);
+
+	if ( ! isset( $icons[ $name ] ) ) {
+		return '';
+	}
+
+	return sprintf(
+		'<svg class="%s" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">%s</svg>',
+		esc_attr( $class ),
+		$icons[ $name ]
+	);
+}
+
+/**
+ * Marca do logo (ícone dentro do círculo).
+ *
+ * @return string HTML seguro.
+ */
+function tmds_logo_mark() {
+	return '<span class="flex h-9 w-9 items-center justify-center rounded-full border border-[#224838] bg-[#0d1713] text-[#6cffb2]">'
+		. tmds_icon( 'code', 'h-4 w-4' )
+		. '</span>';
+}
+
+/**
+ * Ícone de uma rede social.
+ *
+ * @param string $network Identificador.
+ * @param string $class   Classes utilitárias.
+ * @return string HTML seguro.
+ */
+function tmds_social_icon( $network, $class = 'h-5 w-5' ) {
+	return tmds_icon( $network, $class );
+}

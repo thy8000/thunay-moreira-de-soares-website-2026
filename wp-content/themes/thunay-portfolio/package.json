@@ -1,0 +1,14 @@
+{
+  "name": "thunay-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tema WordPress do portfólio de Thunay Moreira de Soares.",
+  "scripts": {
+    "dev": "tailwindcss -i ./assets/css/input.css -o ./assets/dist/theme.css --watch",
+    "build": "tailwindcss -i ./assets/css/input.css -o ./assets/dist/theme.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

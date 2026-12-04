@@ -1,0 +1,18 @@
+/*
+Theme Name: Thunay Portfolio
+Theme URI: https://github.com/
+Author: Thunay Moreira de Soares
+Author URI: https://github.com/
+Description: Tema one-page de portfólio para desenvolvedor web, construído com PHP, WordPress, ACF PRO e Tailwind CSS. Todos os textos, projetos e redes sociais são editáveis pela página inicial.
+Version: 1.0.0
+Requires at least: 6.2
+Tested up to: 7.1
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: thunay-portfolio
+Tags: portfolio, one-page, custom-colors, custom-logo, translation-ready
+
+Os estilos do tema são compilados pelo Tailwind CSS em assets/dist/theme.css.
+Este arquivo existe apenas para o cabeçalho exigido pelo WordPress.
+*/

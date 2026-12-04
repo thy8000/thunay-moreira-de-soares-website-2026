@@ -1,0 +1,81 @@
+<?php
+/**
+ * Cabeçalho do site.
+ *
+ * @package Thunay_Portfolio
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+$tmds_brand = tmds_text( 'brand_name', 'SEU NOME' );
+$tmds_email = tmds_contact_email();
+$tmds_nav   = array(
+	array(
+		'id'    => 'sobre',
+		'label' => tmds_text( 'nav_about_label', 'Sobre' ),
+	),
+	array(
+		'id'    => 'projetos',
+		'label' => tmds_text( 'nav_projects_label', 'Projetos' ),
+	),
+	array(
+		'id'    => 'stack',
+		'label' => tmds_text( 'nav_stack_label', 'Stack' ),
+	),
+	array(
+		'id'    => 'contato',
+		'label' => tmds_text( 'nav_contact_label', 'Contato' ),
+	),
+);
+?>
+<!doctype html>
+<html <?php language_attributes(); ?>>
+<head>
+	<meta charset="<?php bloginfo( 'charset' ); ?>">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<?php wp_head(); ?>
+</head>
+<body <?php body_class(); ?>>
+<?php wp_body_open(); ?>
+<div class="min-h-screen overflow-hidden bg-[#060907] text-[#edf7f1] selection:bg-[#60f5a9] selection:text-[#07100b]">
+	<header class="site-header fixed inset-x-0 top-0 z-50 border-b border-white/[0.07] bg-[#060907]/85 backdrop-blur-xl">
+		<div class="mx-auto flex h-[76px] max-w-[1240px] items-center justify-between px-5 md:px-8">
+			<a href="#inicio" class="flex items-center gap-3 font-mono text-sm font-semibold tracking-tight" aria-label="<?php esc_attr_e( 'Ir para o início', 'thunay-portfolio' ); ?>">
+				<?php echo tmds_logo_mark(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<span class="whitespace-nowrap"><?php echo esc_html( $tmds_brand ); ?><span class="text-[#61f4a8]">.</span></span>
+			</a>
+
+			<nav class="hidden items-center gap-9 font-mono text-[11px] uppercase tracking-[.15em] text-[#a0ada6] md:flex" aria-label="<?php esc_attr_e( 'Navegação principal', 'thunay-portfolio' ); ?>">
+				<?php foreach ( $tmds_nav as $tmds_item ) : ?>
+					<a class="nav-link" href="#<?php echo esc_attr( $tmds_item['id'] ); ?>"><?php echo esc_html( $tmds_item['label'] ); ?></a>
+				<?php endforeach; ?>
+			</nav>
+
+			<a href="mailto:<?php echo esc_attr( $tmds_email ); ?>" class="hidden items-center gap-2 rounded-full border border-[#315a47] px-5 py-2.5 font-mono text-[10px] uppercase tracking-[.14em] transition hover:border-[#61f4a8] hover:bg-[#61f4a8] hover:text-[#06100a] md:flex">
+				<?php echo esc_html( tmds_text( 'header_cta_label', 'Vamos conversar' ) ); ?>
+				<?php echo tmds_icon( 'arrow-up-right', 'h-3.5 w-3.5' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			</a>
+
+			<button
+				type="button"
+				class="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 md:hidden"
+				data-menu-toggle
+				aria-controls="mobile-menu"
+				aria-expanded="false"
+				aria-label="<?php esc_attr_e( 'Abrir menu', 'thunay-portfolio' ); ?>"
+			>
+				<span class="space-y-1.5">
+					<i class="block h-px w-4 bg-white"></i>
+					<i class="block h-px w-4 bg-white"></i>
+				</span>
+			</button>
+		</div>
+
+		<nav id="mobile-menu" class="border-t border-white/10 bg-[#060907] px-5 py-6 font-mono text-sm uppercase tracking-widest md:hidden" data-mobile-menu hidden aria-label="<?php esc_attr_e( 'Navegação mobile', 'thunay-portfolio' ); ?>">
+			<?php foreach ( $tmds_nav as $tmds_item ) : ?>
+				<a class="block border-b border-white/8 py-4" href="#<?php echo esc_attr( $tmds_item['id'] ); ?>">
+					<?php echo esc_html( $tmds_item['label'] ); ?>
+				</a>
+			<?php endforeach; ?>
+		</nav>
+	</header>

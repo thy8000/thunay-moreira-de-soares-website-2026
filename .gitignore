@@ -37,12 +37,18 @@ wp-config.php
 
 # All plugins
 #
-# Note: If you wish to whitelist plugins,
-# uncomment the next line
+# Note: If you wish to whitelist plugins, uncomment the next line
 #/wp-content/plugins
 
 # All themes
 #
-# Note: If you wish to whitelist themes,
-# uncomment the next line
+# Note: If you wish to whitelist themes, uncomment the next line
 #/wp-content/themes
+
+# Dependências do tema (build local do Tailwind)
+node_modules/
+
+# Sistema operacional / editores
+.DS_Store
+Thumbs.db
+desktop.ini
