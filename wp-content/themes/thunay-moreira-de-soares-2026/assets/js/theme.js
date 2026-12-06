@@ -17,9 +17,12 @@
   var mobileMenu = document.querySelector('[data-mobile-menu]');
 
   if (menuToggle && mobileMenu) {
+    var openLabel = menuToggle.getAttribute('data-label-open') || 'Abrir menu';
+    var closeLabel = menuToggle.getAttribute('data-label-close') || 'Fechar menu';
+
     var setMenu = function (open) {
       menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      menuToggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+      menuToggle.setAttribute('aria-label', open ? closeLabel : openLabel);
 
       if (open) {
         mobileMenu.removeAttribute('hidden');

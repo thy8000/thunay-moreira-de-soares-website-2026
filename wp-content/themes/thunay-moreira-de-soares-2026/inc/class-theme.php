@@ -31,6 +31,7 @@ final class Theme {
 			new Setup(),
 			new Assets(),
 			new AcfFields(),
+			new Language(),
 		);
 	}
 

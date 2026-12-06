@@ -24,6 +24,8 @@ spl_autoload_register(
 			'Content'   => 'class-content.php',
 			'Defaults'  => 'class-defaults.php',
 			'Icons'     => 'class-icons.php',
+			'Language'  => 'class-language.php',
+			'Labels'    => 'class-labels.php',
 		);
 
 		$relative = substr( $class, strlen( $prefix ) );

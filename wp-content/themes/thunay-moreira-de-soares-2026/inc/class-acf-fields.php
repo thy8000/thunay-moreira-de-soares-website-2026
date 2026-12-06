@@ -38,6 +38,7 @@ final class AcfFields implements Module {
 				'description'           => __( 'Todos os textos do site. Deixe um campo vazio para usar o conteúdo padrão do tema.', 'thunay-moreira-de-soares-2026' ),
 				'fields'                => array_merge(
 					$this->general_fields(),
+					$this->language_fields(),
 					$this->hero_fields(),
 					$this->about_fields(),
 					$this->projects_fields(),
@@ -48,9 +49,9 @@ final class AcfFields implements Module {
 				'location'              => array(
 					array(
 						array(
-							'param'    => 'page_type',
+							'param'    => 'page_template',
 							'operator' => '==',
-							'value'    => 'front_page',
+							'value'    => 'page-templates/home.php',
 						),
 					),
 				),
@@ -121,6 +122,43 @@ final class AcfFields implements Module {
 				'nav_contact_label',
 				__( 'Menu: Contato', 'thunay-moreira-de-soares-2026' ),
 				array( 'default_value' => 'Contato' )
+			),
+		);
+	}
+
+	/**
+	 * Aba "Idioma".
+	 *
+	 * @return array
+	 */
+	private function language_fields(): array {
+		return array(
+			self::tab( 'language', __( 'Idioma', 'thunay-moreira-de-soares-2026' ) ),
+			self::field(
+				'select',
+				'page_language',
+				__( 'Idioma da página', 'thunay-moreira-de-soares-2026' ),
+				array(
+					'choices'       => array(
+						'pt-BR' => __( 'Português (Brasil)', 'thunay-moreira-de-soares-2026' ),
+						'en-US' => __( 'English (US)', 'thunay-moreira-de-soares-2026' ),
+					),
+					'allow_null'    => 1,
+					'return_format' => 'value',
+					'instructions'  => __( 'Se ficar vazio, o idioma é inferido pelo slug da página (pt-br ou en-us).', 'thunay-moreira-de-soares-2026' ),
+				)
+			),
+			self::field(
+				'post_object',
+				'translation_page',
+				__( 'Página na outra língua', 'thunay-moreira-de-soares-2026' ),
+				array(
+					'post_type'     => array( 'page' ),
+					'allow_null'    => 1,
+					'return_format' => 'object',
+					'ui'            => 1,
+					'instructions'  => __( 'Usada no seletor PT/EN e nas tags hreflang.', 'thunay-moreira-de-soares-2026' ),
+				)
 			),
 		);
 	}
