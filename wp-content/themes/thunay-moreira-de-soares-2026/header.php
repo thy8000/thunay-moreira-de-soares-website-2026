@@ -1,6 +1,6 @@
 <?php
 /**
- * CabeÃ§alho do site.
+ * Cabeçalho do site.
  *
  * @package Thunay_Portfolio
  */

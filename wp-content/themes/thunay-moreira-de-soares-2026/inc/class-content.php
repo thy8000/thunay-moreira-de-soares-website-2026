@@ -271,6 +271,7 @@ final class Content {
 			'dribbble'  => 'Dribbble',
 			'whatsapp'  => 'WhatsApp',
 			'email'     => 'E-mail',
+			'cv'        => 'CV',
 			'site'      => 'Site',
 		);
 	}
